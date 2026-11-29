@@ -31,3 +31,20 @@
   - Resultados y documentación: https://github.com/aleicer/pi4-observatorio-energia-grupo-1/commit/8182faf
 - **Pull Request de NASA POWER:** https://github.com/aleicer/pi4-observatorio-energia-grupo-1/pull/13
 - **Pull Request de consultas:** https://github.com/aleicer/pi4-observatorio-energia-grupo-1/pull/21
+
+## Semanas 5 a 7 (9 - 29 de noviembre de 2026)
+
+- **Rol:** Analytics Engineer.
+- **Qué hice:** Construí en dbt el hecho diario `fact_precio_contrato_diario` y cuatro tablas resumidas para el dashboard: `mart_hidroclima_mensual`, `mart_generacion_tipo_diaria`, `mart_mercado_horario` y `mart_ventas_costo_mensual`. Documenté el grano y las columnas de cada modelo, agregué pruebas de calidad y de duplicados, incorporé las tablas a la exportación de la capa oro y creé pruebas para comprobar que todos los modelos de dbt se exporten.
+- **Resultados verificados:** Mi rama terminó con `PASS=106`, `WARN=0` y `ERROR=0` en dbt, 33 pruebas de pytest aprobadas y 17 archivos exportados en `data/gold/`. El pipeline completo de GitHub Actions también terminó correctamente.
+- **Hallazgo:** EnerAndes compra aproximadamente el 22 % de su energía en bolsa. Entre enero de 2023 y septiembre de 2026, esa parte costó cerca de $119.400 millones más que comprarla mediante contratos; la bolsa fue más cara en 28 de 45 meses. Medellín concentró el 44 % de la energía comprada en bolsa y el segmento residencial el 43 %.
+- **Qué aprendí:** Aprendí a diseñar tablas resumidas para un dashboard, definir y comprobar el grano de cada modelo, relacionar hechos y dimensiones con dbt y utilizar CTE, agregaciones y `left join` para integrar información de XM, NOAA, IDEAM, NASA POWER y EnerAndes. También comprendí por qué el precio de bolsa mensual debe ponderarse por la demanda y cómo las pruebas automáticas protegen la exportación de la capa oro.
+- **Bloqueos y cómo los resolví:** Los modelos dependían de que primero se integrara la historia de XM y el precio de contratos. Esperé el PR correspondiente, actualicé mi rama desde `main` y resolví la integración antes de continuar. Durante la construcción del dashboard se detectaron precios de contratos anómalos para mayo y junio de 2026; el equipo agregó una regla de calidad y utilizó el último mes válido, dejando documentado el supuesto.
+- **Horas dedicadas:** 10 horas aproximadamente.
+- **Commits:**
+  - Hecho diario del precio de contratos: https://github.com/aleicer/pi4-observatorio-energia-grupo-1/commit/7f05b3e
+  - Hidroclima mensual y generación por tipo: https://github.com/aleicer/pi4-observatorio-energia-grupo-1/commit/531226f
+  - Mercado horario, costos y pruebas: https://github.com/aleicer/pi4-observatorio-energia-grupo-1/commit/dc00040
+  - Exportación y pruebas de las tablas de oro: https://github.com/aleicer/pi4-observatorio-energia-grupo-1/commit/2fa3e95
+- **Pull Request:** https://github.com/aleicer/pi4-observatorio-energia-grupo-1/pull/27
+- **Dashboard publicado:** https://iud-observatorio-energia-grupo-1.streamlit.app/
